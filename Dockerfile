@@ -1,4 +1,4 @@
-ARG QSSM_REPO=https://github.com/timbergeron/QSS-M.git
+ARG REPO_URL=https://github.com/timbergeron/QSS-M.git
 ARG REPO_TAG=qsrebase
 
 # build stage for compiling qss-m

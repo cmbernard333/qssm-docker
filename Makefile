@@ -9,7 +9,6 @@ VCS_REF := $(strip $(shell git rev-parse --short HEAD))
 BUILD_DATE := $(strip $(shell date -u +"%Y-%m-%dT%H:%M:%SZ"))
 VERSION := $(strip $(shell cat VERSION))
 REPO_TAG := $(VERSION)
-ODA_TARGET ?= odasrv
 
 ifndef VERSION
 $(error You need to create a VERSION file to build a release)
