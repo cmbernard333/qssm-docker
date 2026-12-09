@@ -63,7 +63,7 @@ RUN true \
 # Final stage for running the quake server
 # Copies over everything /usr/local
 FROM debian:trixie-slim
-RUN apt update && apt install \
+RUN apt update && apt install -y --no-install-recommends \
     bash \
     gosu \
     && rm -rf /var/lib/apt/lists/*
