@@ -1,0 +1,80 @@
+ARG QSSM_REPO=https://github.com/timbergeron/QSS-M.git
+ARG REPO_TAG=qsrebase
+
+# build stage for compiling qss-m
+FROM debian:trixie-slim AS build
+
+WORKDIR /build
+RUN  apt update \
+  && apt install -y --no-install-recommends git g++ make python3 \
+  build-essential \
+  pkg-config \
+  libsdl3-dev \
+  libcurl4-openssl-dev \
+  libgnutls28-dev \
+  zlib1g-dev \
+  libgl-dev \
+  libopusfile-dev \
+  libopus-dev \
+  libvorbis-dev \
+  libogg-dev \
+  libmad0-dev \
+  # optional libs
+  libflac-dev \
+  libmpg123-dev \
+  libvorbisidec-dev \
+  libmikmod-dev \
+  libxmp-dev \
+  libmodplug-dev \
+  && rm -rf /var/lib/apt/lists/*
+
+# So we can use bash arrays (default /bin/sh doesn't support this)
+SHELL ["/bin/bash","-c"]
+
+# Clone the repository
+RUN true \
+    && test -n "$REPO_URL" && test -n "$REPO_TAG" \
+    && git clone --depth 1 --branch "$REPO_TAG" "$REPO_URL" qss-m
+
+WORKDIR /build/qss-m
+
+# Build QSS-M and unzip the final
+RUN bash build-linux.sh
+RUN mkdir -p Quake/release && unzip -d Quake/release Quake/QSS-M-l64.zip
+
+# Install qssm
+ENV INSTALL_DIR=/usr/local/games/quake
+COPY docker-files/quake-server.sh /usr/local/bin/quake-server
+RUN true \
+    && COPY_PATTERNS=(\
+        Quake/release/LICENSE.txt \
+        Quake/release/quakespasm.pak \
+        Quake/release/qssm.pak \
+        Quake/release/gamecontrollerdb.txt \
+        Quake/release/QSS-M-Revision.txt \
+        Quake/release/QSS-M-l6 \
+    ) \
+    && mkdir -p "$INSTALL_DIR" \
+    && cp "${COPY_PATTERNS[@]}" "$INSTALL_DIR/" \
+    && bin_path=/usr/local/bin/quake-server \
+    && chmod a+x $bin_path \
+    && sed -i "s|INSTALL_DIR|${INSTALL_DIR}|" $bin_path
+
+# Final stage for running the quake server
+# Copies over everything /usr/local
+FROM debian:trixie-slim
+RUN apt install \
+    bash \
+    gosu
+COPY --from=build /usr/local /usr/local/
+
+# Environment variables used to map host UID/GID to internal
+# user used to launch odamex-server
+ENV QUAKE_UID= \
+    QUAKE_GID=
+
+# TODO: Launch using TINO
+COPY --from=ghcr.io/oksyd/tino:latest /sbin/tino /sbin/tino
+COPY ./docker-files/entrypoint.sh /
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT [ "/sbin/tino", "-g", "-s", "--", "/entrypoint.sh" ]

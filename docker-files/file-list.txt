@@ -1,0 +1,6 @@
+Quake/release/LICENSE.txt \
+Quake/release/quakespasm.pak \
+Quake/release/qssm.pak \
+Quake/release/gamecontrollerdb.txt \
+Quake/release/QSS-M-Revision.txt \
+Quake/release/QSS-M-l6 \

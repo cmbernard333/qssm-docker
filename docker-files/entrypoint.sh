@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -exu
+
+# Do not allow container to be started as non-root user
+if (( "$(id -u)" != 0 )); then
+    echo "You must run the container as root. To specify a custom user,"
+    echo "use the QUAKE_UID and QUAKE_GID environment variables"
+    exit 1
+fi
+
+ # Create the group for the server process
+[[ -n "$QUAKE_GID" ]] && GID_OPTION="--gid $QUAKE_GID"
+groupadd quake --force ${GID_OPTION-}
+
+# Create the user for the server process
+[[ -n "$QUAKE_UID" ]] && UID_OPTION="--uid $QUAKE_UID"
+useradd ranger --create-home ${UID_OPTION-} \
+    --shell /sbin/nologin \
+    --group quake \
+    || true # Do not fail if user already exists
+
+# Start the quake-server process with local user & group
+gosu ranger:quake quake-server -host "$@"
