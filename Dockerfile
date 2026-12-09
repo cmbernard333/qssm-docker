@@ -63,9 +63,10 @@ RUN true \
 # Final stage for running the quake server
 # Copies over everything /usr/local
 FROM debian:trixie-slim
-RUN apt install \
+RUN apt update && apt install \
     bash \
-    gosu
+    gosu \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local /usr/local/
 
 # Environment variables used to map host UID/GID to internal
