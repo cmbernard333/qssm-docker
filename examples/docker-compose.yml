@@ -6,23 +6,24 @@ services:
         restart: unless-stopped
         network_mode: host
         volumes:
-            - quakehome:/home/ranger/.quake
-            - quakeId1:/home/ranger/.quake/id1
+            - quakeHome:/home/ranger/.quake
             - ./configs:/home/ranger/.quake/configs:ro
         command: >
-            -basedir /home/ranger/quake/id1
+            -basedir /home/ranger/.quake/id1
             -nohome
             -dedicated
             -protocol 999
 
 volumes:
+    # TODO: you might want a different basegame
     quakeId1:
         driver: local
         driver_opts:
             o: bind
             type: none
             device: "${QUAKE_BASE}/id1"
-    quakehome:
+    # by default, the assumption is id1 is here
+    quakeHome:
         driver: local
         driver_opts:
             o: bind
