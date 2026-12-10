@@ -11,8 +11,13 @@ services:
         command: >
             -basedir /home/ranger/.quake/id1
             -nohome
-            -dedicated
-            -protocol 999
+            -dedicated ${QUAKE_PLAYERS}
+            -skill ${QUAKE_SKILL}
+            +hostname "${QUAKE_HOSTNAME}"
+            +sv_public "${QUAKE_PUBLIC}"
+            +pausable 0
+            +coop 1
+            +teamplay 1
 
 volumes:
     # TODO: you might want a different basegame
