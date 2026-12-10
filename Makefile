@@ -5,6 +5,7 @@ CONTAINER_NAME ?= qssm-server
 CONTAINER_INSTANCE ?= default
 REPO_URL ?= https://github.com/timbergeron/QSS-M.git
 PROGRESS ?= auto
+USE_CACHE ?= false
 
 VCS_REF := $(strip $(shell git rev-parse --short HEAD))
 BUILD_DATE := $(strip $(shell date -u +"%Y-%m-%dT%H:%M:%SZ"))
@@ -19,13 +20,19 @@ ifndef TAG
 TAG := testing
 endif
 
+ifeq ($(USE_CACHE),true)
+    DOCKER_CACHE_FLAG :=
+else
+    DOCKER_CACHE_FLAG := --no-cache
+endif
+
 .PHONY: build shell debug run start stop rm rmi test clean
 
 default: build
 
 build:
 	docker build \
-	--no-cache \
+	$(DOCKER_CACHE_FLAG) \
 	--progress=$(PROGRESS) \
 	--build-arg VCS_REF=$(VCS_REF) \
 	--build-arg BUILD_DATE=$(BUILD_DATE) \
