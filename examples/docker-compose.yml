@@ -1,0 +1,30 @@
+# use .env later
+services:
+    qss-m:
+        container_name: qss-m
+        image: "docker.io/qssm-team/qssm-server:testing"
+        restart: unless-stopped
+        network_mode: host
+        volumes:
+            - quakehome:/home/ranger/.quake
+            - quakeId1:/home/ranger/.quake/id1
+            - ./configs:/home/ranger/.quake/configs:ro
+        command: >
+            -basedir /home/ranger/quake/id1
+            -nohome
+            -dedicated
+            -protocol 999
+
+volumes:
+    quakeId1:
+        driver: local
+        driver_opts:
+            o: bind
+            type: none
+            device: "${QUAKE_BASE}/id1"
+    quakehome:
+        driver: local
+        driver_opts:
+            o: bind
+            type: none
+            device: "./{QUAKE_BASE}"
