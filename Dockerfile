@@ -1,5 +1,5 @@
 # build stage for compiling qss-m
-FROM debian:trixie-slim AS build
+FROM ubuntu:26.04 AS build
 
 ARG REPO_URL
 ARG REPO_TAG
@@ -27,6 +27,8 @@ RUN  apt update \
   libmikmod-dev \
   libxmp-dev \
   libmodplug-dev \
+  zip \
+  unzip \
   && rm -rf /var/lib/apt/lists/*
 
 # So we can use bash arrays (default /bin/sh doesn't support this)
@@ -63,7 +65,7 @@ RUN true \
 
 # Final stage for running the quake server
 # Copies over everything /usr/local
-FROM debian:trixie-slim
+FROM ubuntu:26.04
 RUN apt update && apt install -y --no-install-recommends \
     bash \
     gosu \
