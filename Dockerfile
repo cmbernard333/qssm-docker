@@ -73,6 +73,7 @@ RUN apt update && apt install -y --no-install-recommends \
     libgl1 \
     libgnutls30t64 \
     libcurl4t64 \
+    libsdl3-0 \
     # TODO: compile out sound since we don't use it
     libopusfile0 \
     libopus0 \

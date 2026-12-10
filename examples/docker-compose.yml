@@ -8,6 +8,7 @@ services:
         volumes:
             - quakeHome:/home/ranger/.quake
             - ./configs:/home/ranger/.quake/configs:ro
+        # TODO: add config execution support for any arguments
         command: >
             -basedir /home/ranger/.quake/id1
             -nohome
