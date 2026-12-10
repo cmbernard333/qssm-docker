@@ -77,6 +77,8 @@ RUN apt update && apt install -y --no-install-recommends \
     libopusfile0 \
     libopus0 \
     libvorbisfile3 \
+    # TODO: compile out mpeg since server doesn't use it
+    libmad0 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local /usr/local/
 
