@@ -20,7 +20,8 @@ useradd ranger --create-home ${UID_OPTION-} \
     || true # Do not fail if user already exists
 
 # Add ownership to quake home to allow creation of logs and files
-chown -R ranger:quake /home/ranger
+# changing ownership on id1 and configs is not required
+chown ranger:quake /home/ranger/.quake
 
 # Start the quake-server process with local user & group
 gosu ranger:quake quake-server -host "$@"
