@@ -28,4 +28,4 @@ volumes:
         driver_opts:
             o: bind
             type: none
-            device: "./{QUAKE_BASE}"
+            device: "./${QUAKE_BASE}"
