@@ -1,13 +1,14 @@
 # build stage for compiling qss-m
 FROM debian:trixie-slim AS build
 
-ARG REPO_URL=https://github.com/timbergeron/QSS-M.git
-ARG REPO_TAG=qsrebase
+ARG REPO_URL
+ARG REPO_TAG
 
 WORKDIR /build
 RUN  apt update \
   && apt install -y --no-install-recommends git g++ make python3 \
   build-essential \
+  ca-certificates \
   pkg-config \
   libsdl3-dev \
   libcurl4-openssl-dev \
