@@ -10,7 +10,7 @@ services:
             - ./configs:/home/ranger/.quake/configs:ro
         # TODO: add config execution support for any arguments
         command: >
-            -basedir /home/ranger/.quake/id1
+            -basedir /home/ranger/.quake
             -nohome
             -dedicated ${QUAKE_PLAYERS}
             -skill ${QUAKE_SKILL}
