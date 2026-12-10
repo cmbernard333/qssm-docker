@@ -1,8 +1,8 @@
-ARG REPO_URL=https://github.com/timbergeron/QSS-M.git
-ARG REPO_TAG=qsrebase
-
 # build stage for compiling qss-m
 FROM debian:trixie-slim AS build
+
+ARG REPO_URL=https://github.com/timbergeron/QSS-M.git
+ARG REPO_TAG=qsrebase
 
 WORKDIR /build
 RUN  apt update \

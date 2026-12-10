@@ -26,7 +26,7 @@ default: build
 build:
 	docker build \
 	--no-cache \
-	--progress=$(PROGRESS)
+	--progress=$(PROGRESS) \
 	--build-arg VCS_REF=$(VCS_REF) \
 	--build-arg BUILD_DATE=$(BUILD_DATE) \
 	--build-arg VERSION=$(VERSION) \
