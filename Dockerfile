@@ -73,6 +73,8 @@ RUN apt update && apt install -y --no-install-recommends \
     libgl1 \
     libgnutls30t64 \
     libcurl4t64 \
+    libopusfile \
+    libopus \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local /usr/local/
 
