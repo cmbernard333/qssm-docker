@@ -4,4 +4,4 @@
 # like quakespasm.pak etc.
 # INSTALL_DIR is replaced during image build time
 cd "INSTALL_DIR"
-exec "INSTALL_DIR/QSS-M-l6" "$@"
+exec "INSTALL_DIR/QSS-M-l64" "$@"

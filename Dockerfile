@@ -27,6 +27,7 @@ RUN  apt update \
   libmikmod-dev \
   libxmp-dev \
   libmodplug-dev \
+  # tools
   zip \
   unzip \
   && rm -rf /var/lib/apt/lists/*
@@ -55,7 +56,7 @@ RUN true \
         Quake/release/qssm.pak \
         Quake/release/gamecontrollerdb.txt \
         Quake/release/QSS-M-Revision.txt \
-        Quake/release/QSS-M-l6 \
+        Quake/release/QSS-M-l64 \
     ) \
     && mkdir -p "$INSTALL_DIR" \
     && cp "${COPY_PATTERNS[@]}" "$INSTALL_DIR/" \
