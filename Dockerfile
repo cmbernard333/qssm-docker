@@ -76,6 +76,7 @@ RUN apt update && apt install -y --no-install-recommends \
     # TODO: compile out sound since we don't use it
     libopusfile0 \
     libopus0 \
+    libvorbisfile3 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local /usr/local/
 
