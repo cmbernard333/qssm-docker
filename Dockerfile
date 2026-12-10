@@ -70,6 +70,7 @@ FROM ubuntu:26.04
 RUN apt update && apt install -y --no-install-recommends \
     bash \
     gosu \
+    libgl1 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local /usr/local/
 
