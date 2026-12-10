@@ -10,6 +10,9 @@ services:
             - quakeId1:/home/ranger/.quake/id1
             - ./configs:/home/ranger/.quake/configs:ro
         # TODO: add config execution support for any arguments
+        environment:
+            - QUAKE_UID=${QUAKE_GID}
+            - QUAKE_GID=${QUAKE_UID}
         command: >
             -basedir /home/ranger/.quake
             -nohome
