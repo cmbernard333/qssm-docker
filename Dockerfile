@@ -69,6 +69,7 @@ RUN true \
 FROM ubuntu:26.04
 RUN apt update && apt install -y --no-install-recommends \
     bash \
+    ca-certificates \
     gosu \
     libgl1 \
     libgnutls30t64 \
