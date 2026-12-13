@@ -20,11 +20,7 @@ services:
             -dedicated ${QUAKE_PLAYERS}
             -skill ${QUAKE_SKILL}
             -port 26000
-            +hostname "${QUAKE_HOSTNAME}"
-            +sv_public "${QUAKE_PUBLIC}"
-            +pausable 0
-            +coop 1
-            +teamplay 1
+            -exec /home/ranger/.quake/configs/server.cfg
 
 volumes:
     # TODO: you might want a different basegame
