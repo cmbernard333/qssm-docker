@@ -24,4 +24,4 @@ useradd ranger --create-home ${UID_OPTION-} \
 chown ranger:quake /home/ranger/.quake
 
 # Start the quake-server process with local user & group
-gosu ranger:quake quake-server -host "$@"
+exec gosu ranger:quake quake-server -host "$@"
