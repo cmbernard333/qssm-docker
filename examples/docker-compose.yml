@@ -18,6 +18,7 @@ services:
             -nohome
             -dedicated ${QUAKE_PLAYERS}
             -skill ${QUAKE_SKILL}
+            -port 26000
             +hostname "${QUAKE_HOSTNAME}"
             +sv_public "${QUAKE_PUBLIC}"
             +pausable 0
