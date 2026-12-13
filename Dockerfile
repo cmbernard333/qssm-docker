@@ -93,4 +93,5 @@ ENV QUAKE_UID= \
 COPY --from=ghcr.io/oksyd/tino:latest /sbin/tino /sbin/tino
 COPY ./docker-files/entrypoint.sh /
 RUN chmod +x /entrypoint.sh
+EXPOSE 26000/udp
 ENTRYPOINT [ "/sbin/tino", "-g", "-s", "--", "/entrypoint.sh" ]

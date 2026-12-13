@@ -4,7 +4,8 @@ services:
         container_name: qss-m
         image: "docker.io/qssm-team/qssm-server:testing"
         restart: unless-stopped
-        network_mode: host
+        ports:
+            - 26000:26000/udp
         volumes:
             - quakeHome:/home/ranger/.quake
             - quakeId1:/home/ranger/.quake/id1
