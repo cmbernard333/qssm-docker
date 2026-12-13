@@ -1,0 +1,39 @@
+# use .env later
+services:
+    qss-m:
+        container_name: qss-m
+        image: "docker.io/qssm-team/qssm-server:testing"
+        restart: unless-stopped
+        ports:
+            - 26000:26000/udp
+        volumes:
+            - quakeHome:/home/ranger/.quake
+            - quakeId1:/home/ranger/.quake/id1
+            - ./configs:/home/ranger/.quake/configs:ro
+        # TODO: add config execution support for any arguments
+        environment:
+            - QUAKE_UID=${QUAKE_GID}
+            - QUAKE_GID=${QUAKE_UID}
+        command: >
+            -basedir /home/ranger/.quake
+            -nohome
+            -dedicated ${QUAKE_PLAYERS}
+            -skill ${QUAKE_SKILL}
+            -port 26000
+            -exec /home/ranger/.quake/configs/server.cfg
+
+volumes:
+    # TODO: you might want a different basegame
+    quakeId1:
+        driver: local
+        driver_opts:
+            o: bind
+            type: none
+            device: "${QUAKE_BASE}/id1"
+    # by default, the assumption is id1 is here
+    quakeHome:
+        driver: local
+        driver_opts:
+            o: bind
+            type: none
+            device: "./${QUAKE_BASE}"
