@@ -4,8 +4,12 @@ services:
         container_name: qss-m
         image: "docker.io/qssm-team/qssm-server:testing"
         restart: unless-stopped
+        # port range has to match amount of players
+        sysctls:
+            net.ipv4.ip_local_port_range: "26001 26010"
         ports:
-            - 26000:26000/udp
+            - "26000:26000/udp"
+            - "26001-26010:26001-26010/udp"
         volumes:
             - quakeHome:/home/ranger/.quake
             - quakeId1:/home/ranger/.quake/id1
